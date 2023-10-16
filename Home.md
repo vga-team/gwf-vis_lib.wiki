@@ -66,5 +66,72 @@ options = some_sort_of_processing_with_the_original_data()
 db.generate_gwfvis_db("./my-data.gwfvisdb", options)
 ```
 
-# Examples
+# Get started
+## Initialize a GWF Vis config
+* Import the modules:
+  ```py
+  import vga
+  from gwfvis import conf as gwfvisconf
+  ```
+* Create a `vis_config` object and set its view
+  ```py
+  vis_config = gwfvisconf.create_config()
+  vga.set_view(vis_config, center=[0, 0], zoom=2)
+  ```
+
+## Load `gwfvisdb` data provider
+It is optional, but many GWF Vis specified plugins require it.
+```py
+data_provider_plugin = vga.add_plugin(vis_config, name=gwfvisconf.PluginNames.SQLITE_LOCAL_DATA_PROVIDER)
+data_provider_plugin = vga.add_plugin(vis_config, name=gwfvisconf.PluginNames.GWFVISDB_DATA_PROVIDER)
+```
+
+## Add GeoJSON layer
+```py
+data_source = 'gwfvisdb:https://my.domian/my-data.gwfvisdb'
+geojson_layer = vga.add_plugin(
+    config=vis_config, name=gwfvisconf.PluginNames.GEOJSON_LAYER)
+vga.set_plugin_props(
+    gdp_layer,
+    {
+        'displayName': 'My Data',
+        'layerType': 'overlay',
+        'active': True
+    }
+)
+```
+
+## Add data control
+```py
+data_control = vga.add_plugin(
+    config=vis_config, name=gwfvisconf.PluginNames.DATA_CONTROL, container='main', props={
+        'dataSources': [data_source],
+        'dataSourceDict': {'My Data': data_source}
+    }
+)
+```
+Here the `dataSourceDict` declares display names and the data source strings.
+
+## Add metadata
+```py
+metadata = vga.add_plugin(config=vis_config, name=gwfvisconf.PluginNames.METADATA, container='sidebar', container_props={'slot': 'top'})
+```
+Here the `container='sidebar'` and `container_props={'slot': 'top'})` make it stick to the top of the sidebar.
+
+## Add line chart
+```py
+metadata = vga.add_plugin(
+    config=vis_config, name=gwfvisconf.PluginNames.LINE_CHART, container='sidebar', props={
+        'dataFor': {
+            'variableName': 'MyVariable',
+            'dimensionName': 'time',
+            'dataSource': data_source,
+        },
+        'locationLabelKey': 'NAME',
+    })
+
+```
+Here the `locationLabelKey` specifies how the line chart to the displayed labels for locations from their metadata.
+
+## Examples
 See [here](https://github.com/vga-team/gwf-vis-python-examples).
