@@ -18,6 +18,10 @@ Where `conf` contains helpers for making a gwfvis conf and `db` contains helpers
 
 # Usage
 ## `conf` module
+```py
+from gwfvis import conf
+```
+
 ### Create a new config
 ```py
 my_config = conf.create_config()
@@ -42,5 +46,22 @@ data_provider_plugin = vga.add_plugin(vis_config, name=gwfvisconf.PluginNames.GW
 ```
 
 ## `db` module
-### Read a gwfvisdb file
-To be finished...
+```py
+from gwfvis import db
+```
+
+### Read a `gwfvisdb`
+`db.read_gwfvis_db()` function, which takes a single `path` parameter and returns a `Options` object, provide a way to read the `gwfvisdb` file.  
+Assuming a `gwfvisdb` file is located at `./my-data.gwfvisdb`, it can be read by using the following code:
+```py
+options = db.read_gwfvis_db("./my-data.gwfvisdb")
+```
+For the detail data structure of the `Options` object, see [here](https://github.com/vga-team/gwf-vis-python-helper/blob/main/gwfvis/db/__init__.py). 
+
+### Generate a `gwfvisdb`
+No matter the format of the original data, if the data can be converted into the `Options` data structure (see [here](https://github.com/vga-team/gwf-vis-python-helper/blob/main/gwfvis/db/__init__.py)), `db.generate_gwfvis_db()` function can be used to make a `gwfvisdb` file. It takes two parameters: `path` and `options`.  
+The following code shows how to generate a `gwfvisdb` file to `./my-data.gwfvisdb` with a processed `Options` object:
+```py
+options = some_sort_of_processing_with_the_original_data()
+db.generate_gwfvis_db("./my-data.gwfvisdb", options)
+```
