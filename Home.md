@@ -31,5 +31,14 @@ vis_config = conf.create_config()
 vga.add_plugin(config=vis_config, name=conf.PluginNames.GEOJSON_LAYER)
 ```
 
+## Use GWF Vis data provider
+For many of the GWF Vis specified VGA plugins, they require to have `gwfvisdb` data provider loaded. The following code shows how to load the `gwfvisdb` data provider.
+```py
+vis_config = conf.create_config()
+
+data_provider_plugin = vga.add_plugin(vis_config, name=gwfvisconf.PluginNames.SQLITE_LOCAL_DATA_PROVIDER)
+data_provider_plugin = vga.add_plugin(vis_config, name=gwfvisconf.PluginNames.GWFVISDB_DATA_PROVIDER)
+```
+
 ## Read a gwfvisdb file
 To be finished...
