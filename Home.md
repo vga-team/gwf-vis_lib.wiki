@@ -65,3 +65,6 @@ The following code shows how to generate a `gwfvisdb` file to `./my-data.gwfvisd
 options = some_sort_of_processing_with_the_original_data()
 db.generate_gwfvis_db("./my-data.gwfvisdb", options)
 ```
+
+# Examples
+See [here](https://github.com/vga-team/gwf-vis-python-examples).
