@@ -17,21 +17,22 @@ from gwfvis import conf, db
 Where `conf` contains helpers for making a gwfvis conf and `db` contains helpers for operating a gwfvisdb.
 
 # Usage
-## Create a new config
+## `conf` module
+### Create a new config
 ```py
 my_config = conf.create_config()
 ```
 Instead of creating an empty config as `vga.create_config()` does, it creates a recommended starter conf for GWF Vis, which includes a default map base layer and a set of [default GWF Vis plugins](https://github.com/vga-team/gwf-vis-default-plugins/wiki) imported.
 
-## Use pre-defined constants
-### Plugin names 
+### Use pre-defined constants
+#### Plugin names 
 If the recommended starter config is used, the imported plugin names can be obtained by `conf.PluginNames`. For example, the below code snippet is used to create a GeoJSON Layer plugin.
 ```py
 vis_config = conf.create_config()
 vga.add_plugin(config=vis_config, name=conf.PluginNames.GEOJSON_LAYER)
 ```
 
-## Use GWF Vis data provider
+### Use GWF Vis data provider
 For many of the GWF Vis specified VGA plugins, they require to have `gwfvisdb` data provider loaded. The following code shows how to load the `gwfvisdb` data provider.
 ```py
 vis_config = conf.create_config()
@@ -40,5 +41,6 @@ data_provider_plugin = vga.add_plugin(vis_config, name=gwfvisconf.PluginNames.SQ
 data_provider_plugin = vga.add_plugin(vis_config, name=gwfvisconf.PluginNames.GWFVISDB_DATA_PROVIDER)
 ```
 
-## Read a gwfvisdb file
+## `db` module
+### Read a gwfvisdb file
 To be finished...
