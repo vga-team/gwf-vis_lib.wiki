@@ -2,7 +2,7 @@ The GWF-Vis library provides a set of APIs to create an interactive visual analy
 
 GWF-Vis library provides a set of plugins. The details of these plugins are available here: [GWF Vis plugins](https://github.com/vga-team/gwf-vis-default-plugins/wiki).
 
-## Examples
+# Examples
 See [here](https://github.com/vga-team/gwf-vis-python-examples) for the codes that generated the following outputs.
 
 - A set of pins on a map: https://give a short link for U15.py output) 
