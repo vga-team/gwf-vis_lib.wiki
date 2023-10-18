@@ -1,4 +1,6 @@
-The GWF Vis python helper library provides a Python interface to create GWF Vis specific VGA visualization. It should use with the [VGA Python Helper](https://github.com/vga-team/python-helper/wiki) and [default GWF Vis plugins](https://github.com/vga-team/gwf-vis-default-plugins/wiki). 
+The GWF-Vis library provides a Python interface to create geospatial visualization for hydrological model outputs. 
+
+There are two wiki pages to help users build the visualizations. One is the python helper library [VGA Python Helper](https://github.com/vga-team/python-helper/wiki) that provides details of how to write code using existing plugins and another is [default GWF Vis plugins](https://github.com/vga-team/gwf-vis-default-plugins/wiki) that provides more details of the plugins. 
 
 # Installation
 In terminal
