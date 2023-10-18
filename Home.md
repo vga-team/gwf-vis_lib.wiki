@@ -89,13 +89,16 @@ metadata = vga.add_plugin(
 Here the `locationLabelKey` specifies that the line chart corresponding to a location should get the label from the location's metadata.
 
 
-# Import
+
+
+# Usage Details
+
+## Import
 ```py
 from gwfvis import conf, db
 ```
-Here `conf` contains helpers for making a gwfvis conf and `db` contains helpers for operating a gwfvisdb.
+Here `conf` contains helpers for making a gwfvis configuration and `db` contains helpers for operating a gwfvisdb.
 
-# Usage
 ## `conf` module
 ```py
 from gwfvis import conf
@@ -116,7 +119,7 @@ vga.add_plugin(config=vis_config, name=conf.PluginNames.GEOJSON_LAYER)
 ```
 
 ### Use GWF Vis data provider
-For many of the GWF Vis specified VGA plugins, they require to have `gwfvisdb` data provider loaded. The following code shows how to load the `gwfvisdb` data provider.
+Many of the GWF-Vis specific VGA plugins require the `gwfvisdb` data provider. The following code shows how to load the `gwfvisdb` data provider.
 ```py
 vis_config = conf.create_config()
 
@@ -130,12 +133,12 @@ from gwfvis import db
 ```
 
 ### Read a `gwfvisdb`
-`db.read_gwfvis_db()` function, which takes a single `path` parameter and returns a `Options` object, provide a way to read the `gwfvisdb` file.  
+`db.read_gwfvis_db()` function, which takes a single `path` parameter and returns a `Options` object, provides a way to read the `gwfvisdb` file.  
 Assuming a `gwfvisdb` file is located at `./my-data.gwfvisdb`, it can be read by using the following code:
 ```py
 options = db.read_gwfvis_db("./my-data.gwfvisdb")
 ```
-For the detail data structure of the `Options` object, see [here](https://github.com/vga-team/gwf-vis-python-helper/blob/main/gwfvis/db/__init__.py). 
+For the detailed data structure of the `Options` object, see [here](https://github.com/vga-team/gwf-vis-python-helper/blob/main/gwfvis/db/__init__.py). 
 
 ### Generate a `gwfvisdb`
 No matter the format of the original data, if the data can be converted into the `Options` data structure (see [here](https://github.com/vga-team/gwf-vis-python-helper/blob/main/gwfvis/db/__init__.py)), `db.generate_gwfvis_db()` function can be used to make a `gwfvisdb` file. It takes two parameters: `path` and `options`.  
