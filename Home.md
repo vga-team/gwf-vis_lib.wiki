@@ -1,6 +1,6 @@
 The GWF-Vis library provides a set of APIs to create an interactive visual analytics dashboard to visualize geospatial data such as the ones produced by hydrological models. GWF-Vis is built on top of the library [VGA](https://github.com/vga-team/python-helper/wiki). GWF-Vis can be installed through a terminal or Jupyter Notebook. A visualization platform built on top of the GWF-Vis is hosted at [GWF-Vis Platform](https://gwf-vis.usask.ca/v2/).
 
-GWF-Vis library provides a set of plugins. The details of these plugins are available here: [default GWF Vis plugins](https://github.com/vga-team/gwf-vis-default-plugins/wiki).
+GWF-Vis library provides a set of plugins. The details of these plugins are available here: [GWF Vis plugins](https://github.com/vga-team/gwf-vis-default-plugins/wiki).
 
 ## Examples
 See [here](https://github.com/vga-team/gwf-vis-python-examples) for the codes that generated the following outputs.
@@ -22,20 +22,20 @@ Or in Jupyter Notebook
 ```
 
 # Getting started
-## Initialize a GWF Vis config
+## Initialize a GWF Vis configuration
 * Import the modules:
   ```py
   import vga
   from gwfvis import conf as gwfvisconf
   ```
-* Create a `vis_config` object and set its view
+* Create a `vis_config` object and set its view properties
   ```py
   vis_config = gwfvisconf.create_config()
   vga.set_view(vis_config, center=[0, 0], zoom=2)
   ```
 
 ## Load `gwfvisdb` data provider
-It is optional, but many GWF Vis specified plugins require it.
+It is optional, but many GWF-Vis-specific plugins require it. It helps to select the data to be visualized.
 ```py
 data_provider_plugin = vga.add_plugin(vis_config, name=gwfvisconf.PluginNames.SQLITE_LOCAL_DATA_PROVIDER)
 data_provider_plugin = vga.add_plugin(vis_config, name=gwfvisconf.PluginNames.GWFVISDB_DATA_PROVIDER)
@@ -86,14 +86,14 @@ metadata = vga.add_plugin(
     })
 
 ```
-Here the `locationLabelKey` specifies how the line chart to the displayed labels for locations from their metadata.
+Here the `locationLabelKey` specifies that the line chart corresponding to a location should get the label from the location's metadata.
 
 
 # Import
 ```py
 from gwfvis import conf, db
 ```
-Where `conf` contains helpers for making a gwfvis conf and `db` contains helpers for operating a gwfvisdb.
+Here `conf` contains helpers for making a gwfvis conf and `db` contains helpers for operating a gwfvisdb.
 
 # Usage
 ## `conf` module
