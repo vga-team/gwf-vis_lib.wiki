@@ -5,7 +5,10 @@ GWF-Vis library provides a set of plugins. The details of these plugins are avai
 ## Examples
 See [here](https://github.com/vga-team/gwf-vis-python-examples) for the codes that generated the following outputs.
 
-- Create a set of pins on a map: https://give a short link for U15.py output) 
+- A set of pins on a map: https://give a short link for U15.py output) 
+- Choropleth map for GDP: 
+- Visualization for a SUMMA output:
+- Visualization for a MESH output:
 - add for the others //TO DO
 
 # Installation
