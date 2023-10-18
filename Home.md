@@ -1,4 +1,4 @@
-The GWF-Vis library provides a set of APIs to create an interactive visual analytics dashboard to visualize geospatial data such as the ones produced by hydrological models. GWF-Vis is built on top of the library [VGA](https://github.com/vga-team/python-helper/wiki). GWF-Vis can be installed through a terminal or Jupyter Notebook. You can try out example codes on a Jupyter Notebook or explore the outputs at [this link](https://github.com/vga-team/gwf-vis-python-examples).
+The GWF-Vis library provides a set of APIs to create an interactive visual analytics dashboard to visualize geospatial data such as the ones produced by hydrological models. GWF-Vis is built on top of the library [VGA](https://github.com/vga-team/python-helper/wiki). GWF-Vis can be installed through a terminal or Jupyter Notebook. **You can try out example codes on a Jupyter Notebook or explore the outputs at [this link](https://github.com/vga-team/gwf-vis-python-examples).**
 
 GWF-Vis library provides a set of plugins. The details of these plugins are available here: [GWF Vis plugins](https://github.com/vga-team/gwf-vis-default-plugins/wiki).
 
