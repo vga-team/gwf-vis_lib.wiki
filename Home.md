@@ -5,8 +5,8 @@ GWF-Vis library provides a set of plugins. The details of these plugins are avai
 ## Examples
 See [here](https://github.com/vga-team/gwf-vis-python-examples) for the codes that generated the following outputs.
 
-1. [Create a set of pins on a map](give a short link for U15.py output) 
-1. add for the others
+- Create a set of pins on a map: https://give a short link for U15.py output) 
+- add for the others //TO DO
 
 # Installation
 In terminal
